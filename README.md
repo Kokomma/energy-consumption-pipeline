@@ -1,6 +1,6 @@
 # ⚡ Energy Consumption Pipeline — DE-001
 
-> **A production-grade ETL pipeline for Nigerian power sector data, feeding a star-schema SQL warehouse and Power BI dashboard.**
+> A reproducible local ETL demo that generates synthetic Nigerian power-sector data, transforms it, and loads it into a PostgreSQL star schema for Power BI exploration.
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-336791?logo=postgresql)
@@ -25,7 +25,7 @@ Nigeria's power sector — comprising 11 Distribution Companies (DisCos), 6 GenC
 ## 🗂️ Project Structure
 
 ```
-project1-energy-pipeline/
+energy-consumption-pipeline/
 ├── etl/
 │   ├── generate_data.py      # Generates realistic Nigerian energy datasets
 │   └── transform.py          # Cleans, validates, enriches raw data
@@ -36,9 +36,8 @@ project1-energy-pipeline/
 │   ├── raw/                  # Raw CSVs (generated)
 │   └── processed/            # Cleaned CSVs (transformed)
 ├── dashboard/
-│   └── POWERBI_SETUP.md      # Step-by-step Power BI connection guide
-├── docs/
-│   └── architecture.md       # System architecture description
+│   └── POWERBI_SETUP.md      # Connect Power BI to warehouse views
+├── docker-compose.yml        # Local PostgreSQL demo database
 ├── .env.example
 └── requirements.txt
 ```
@@ -50,7 +49,7 @@ project1-energy-pipeline/
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                    DATA SOURCES                          │
-│  NERC Monthly Reports | World Bank | IRENA | Simulated  │
+│         Synthetic Nigerian power-sector data            │
 └───────────────────────┬─────────────────────────────────┘
                         │
                         ▼
@@ -102,54 +101,42 @@ project1-energy-pipeline/
 
 ### Prerequisites
 - Python 3.11+
-- PostgreSQL 15+ (or Azure SQL Database)
-- Power BI Desktop (free)
+- Docker Desktop
+- Power BI Desktop (optional)
 
-### Step 1 — Clone & Install
+### 1. Install dependencies
 ```bash
 git clone https://github.com/Kokomma/energy-consumption-pipeline
 cd energy-consumption-pipeline
 pip install -r requirements.txt
 ```
 
-### Step 2 — Configure Environment
+### 2. Start PostgreSQL
 ```bash
-cp .env.example .env
-# Edit .env with your PostgreSQL credentials
+docker compose up -d
 ```
 
-### Step 3 — Generate Data
+The local database is available at `localhost:5432`. The demo defaults are `postgres` / `postgres` and should only be used for local development.
+
+### 3. Generate and transform the sample data
 ```bash
 python etl/generate_data.py
-# Output: data/raw/consumption.csv (3,960 rows)
-#         data/raw/outages.csv     (5,000 rows)
-#         data/raw/renewable.csv   (1,440 rows)
-```
-
-### Step 4 — Transform
-```bash
 python etl/transform.py
-# Output: data/processed/*_clean.csv
-#         logs/etl_TIMESTAMP.log
 ```
 
-### Step 5 — Load Warehouse
+The generator creates synthetic consumption, outage, and renewable-energy CSV files under `data/raw/`. The transform stage writes cleaned files to `data/processed/`.
+
+### 4. Load the warehouse
 ```bash
 python sql/load_warehouse.py
-# Creates schema + loads all facts and dimensions
 ```
 
-### Step 6 — Connect Power BI
-```
-1. Open Power BI Desktop
-2. Get Data → PostgreSQL Database
-3. Server: localhost  |  Database: nigeria_energy_db
-4. Import these views:
-   - vw_disco_performance_monthly
-   - vw_outage_saidi_saifi
-   - vw_renewable_summary
-5. Build visuals (see dashboard/POWERBI_SETUP.md for full guide)
-```
+The loader creates the star schema and its analytical views, then loads the processed files.
+
+### 5. Explore the data
+To use Power BI, connect to the PostgreSQL database at `localhost:5432`, database `nigeria_energy_db`, and use the views listed in [dashboard/POWERBI_SETUP.md](dashboard/POWERBI_SETUP.md).
+
+Stop PostgreSQL with `docker compose down`. To remove the local demo database and its stored data, use `docker compose down -v`.
 
 ---
 
