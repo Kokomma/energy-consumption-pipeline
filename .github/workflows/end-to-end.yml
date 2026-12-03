@@ -1,0 +1,73 @@
+name: End-to-end ETL validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "etl/**"
+      - "sql/**"
+      - "requirements.txt"
+      - ".github/workflows/end-to-end.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  etl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: nigeria_energy_db
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d nigeria_energy_db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_NAME: nigeria_energy_db
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install pipeline dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Generate synthetic utility records
+        run: python etl/generate_data.py
+      - name: Transform records
+        run: python etl/transform.py
+      - name: Load PostgreSQL warehouse
+        run: python sql/load_warehouse.py
+      - name: Verify warehouse facts and dimensions
+        run: |
+          python - <<'PY'
+          from sqlalchemy import create_engine, text
+
+          engine = create_engine(
+              "postgresql://postgres:postgres@localhost:5432/nigeria_energy_db"
+          )
+          with engine.connect() as connection:
+              discos = connection.execute(
+                  text("SELECT COUNT(*) FROM dim_disco")
+              ).scalar_one()
+              assert discos == 11, f"Expected 11 DisCos, got {discos}"
+              for table in ("fact_consumption", "fact_outages", "fact_renewable"):
+                  count = connection.execute(
+                      text(f"SELECT COUNT(*) FROM {table}")
+                  ).scalar_one()
+                  assert count > 0, f"{table} is empty"
+                  print(f"{table}: {count} rows")
+          PY
