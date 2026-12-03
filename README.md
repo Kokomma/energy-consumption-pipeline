@@ -25,7 +25,7 @@ Nigeria's power sector — comprising 11 Distribution Companies (DisCos), 6 GenC
 ## 🗂️ Project Structure
 
 ```
-project1-energy-pipeline/
+energy-consumption-pipeline/
 ├── etl/
 │   ├── generate_data.py      # Generates realistic Nigerian energy datasets
 │   └── transform.py          # Cleans, validates, enriches raw data
@@ -36,9 +36,8 @@ project1-energy-pipeline/
 │   ├── raw/                  # Raw CSVs (generated)
 │   └── processed/            # Cleaned CSVs (transformed)
 ├── dashboard/
-│   └── POWERBI_SETUP.md      # Step-by-step Power BI connection guide
-├── docs/
-│   └── architecture.md       # System architecture description
+│   └── POWERBI_SETUP.md      # Connect Power BI to warehouse views
+├── docker-compose.yml        # Local PostgreSQL demo database
 ├── .env.example
 └── requirements.txt
 ```
