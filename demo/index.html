@@ -3,12 +3,25 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Energy Data Pipeline Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f1f3ed;--panel:#ffffff;--panel2:#ffffff;--line:#d9dfd4;--text:#20352c;--muted:#62766a;--green:#34745a;--lime:#a6bf75;--amber:#ad7430;--red:#ad4f4b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,Segoe UI,sans-serif}.wrap{max-width:1200px;margin:auto;padding:32px 22px}.top{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}.brand{font:700 13px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}.pill{border:1px solid #3a594d;border-radius:999px;padding:6px 10px;color:var(--green);font:11px ui-monospace,monospace}.hero{padding:38px 0 24px}.eyebrow{color:var(--lime);font:11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}h1{font-size:clamp(32px,5vw,54px);line-height:1.05;letter-spacing:-.05em;margin:12px 0}.sub{max-width:720px;color:var(--muted);font-size:16px}.controls{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.controls select,.btn{border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);padding:11px 14px;font:inherit}.btn{cursor:pointer}.btn.primary{background:var(--green);color:#102018;border-color:var(--green);font-weight:700}.btn:hover{filter:brightness(1.08)}.notice{padding:11px 14px;border:1px solid #48533c;border-radius:6px;background:#242718;color:#d9e3b7;font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:18px}.label{color:var(--muted);font:10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.metric{font-size:28px;letter-spacing:-.04em;font-weight:700;margin-top:6px}.delta{color:var(--green);font-size:12px}.section{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:12px}.panel h2{font-size:16px;margin:0 0 14px}.bars{height:228px;display:flex;align-items:end;gap:8px;border-bottom:1px solid var(--line);padding:12px 0}.bar-item{flex:1;min-width:18px;text-align:center}.bar{border-radius:4px 4px 0 0;background:var(--panel);min-height:6px;transition:height .5s}.bar-label{margin-top:7px;font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font:10px ui-monospace,monospace;text-transform:uppercase}td:last-child{color:var(--green)}.footer{margin-top:24px;color:var(--muted);font-size:12px}.footer a{color:var(--green)}@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.section{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}@media(max-width:420px){.wrap{padding:20px 14px}.metric{font-size:24px}}
-.notice{background:#edf1e5;color:#4d5c40;border-color:#cbd5bb}.card,.panel{border-radius:4px;box-shadow:0 1px 2px #2636290a}.bar{background:var(--green)}</style>
+.notice{background:#edf1e5;color:#4d5c40;border-color:#cbd5bb}.card,.panel{border-radius:4px;box-shadow:0 1px 2px #2636290a}.bar{background:var(--green)}:root{color-scheme:light;--bg:#f3f2ea;--panel:#fffdf7;--panel2:#fffdf7;--line:#d9d7c9;--text:#1d352b;--muted:#617066;--green:#336b4d;--lime:#d5b961;--amber:#a96c28;--red:#a8423f;--accent:#336b4d;--input:#fffdf7}
+[data-theme="dark"]{color-scheme:dark;--bg:#17211b;--panel:#222f27;--panel2:#2a382e;--line:#3d4d41;--text:#f3f0e7;--muted:#b4bcaf;--green:#a7c6a6;--lime:#e0cd83;--amber:#f1c785;--red:#ff9186;--accent:#a7c6a6;--input:#18221c}
+body{font-family:"DM Sans",Arial,sans-serif;background:var(--bg);color:var(--text)}
+h1,.panel h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.035em}
+.brand{font-family:"IBM Plex Mono",Consolas,monospace;letter-spacing:.09em}
+.metric{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+.card,.panel{background:var(--panel);border-color:var(--line);border-radius:7px;box-shadow:0 4px 16px rgba(30,45,34,.045)}
+.notice{background:#e8ede0;color:#3c5141;border-color:#c5d1b7}
+[data-theme="dark"] .notice{background:#2a382e;color:#d8e5d4;border-color:#4b614f}
+.bar{background:var(--accent)}
+.theme-toggle{width:38px;height:38px;display:grid;place-items:center;flex:0 0 auto;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--text);font-size:18px;cursor:pointer}
+.theme-toggle:hover{color:var(--accent);border-color:var(--accent)}
+</style>
 </head>
 <body><main class="wrap">
-<header class="top"><div class="brand">Energy Data Pipeline</div><span class="pill">INTERACTIVE BROWSER DEMO</span></header>
+<header class="top"><div class="brand">Energy Consumption Pipeline</div><span class="pill">INTERACTIVE BROWSER DEMO</span><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">☾</button></header>
 <section class="hero"><div class="eyebrow">DE · 001 / Data engineering</div><h1>From utility records to decision-ready data.</h1><p class="sub">Explore a sample ETL run across Nigeria’s 11 DisCos. Generate synthetic records, inspect the transformed indicators, and export the result.</p>
 <div class="controls"><select id="disco"><option value="all">All 11 DisCos</option></select><select id="year"><option>2024</option><option>2023</option><option>2022</option></select><button id="run" class="btn primary">Run sample pipeline</button><button id="export" class="btn">Export CSV</button></div>
 <div class="notice">Demo mode: the browser generates synthetic records. The repository contains the Python ETL and PostgreSQL warehouse workflow.</div></section>
@@ -24,4 +37,28 @@ function makeRows(){const year=Number(document.getElementById("year").value);row
 function fmt(n,d=1){return n.toLocaleString("en-NG",{minimumFractionDigits:d,maximumFractionDigits:d})}
 function render(){const filtered=select.value==="all"?rows:rows.filter(r=>r.name.startsWith(select.value));const totalIn=filtered.reduce((a,r)=>a+r.injected,0);const totalBill=filtered.reduce((a,r)=>a+r.billed,0);const avgLoss=filtered.reduce((a,r)=>a+r.loss,0)/Math.max(filtered.length,1);const avgCollection=filtered.reduce((a,r)=>a+r.collection,0)/Math.max(filtered.length,1);document.getElementById("metrics").innerHTML=[["Energy injected",fmt(totalIn/1000)+" GWh","Synthetic sample"],["Energy billed",fmt(totalBill/1000)+" GWh",fmt(totalBill/totalIn*100)+"% of injected"],["Average loss rate",fmt(avgLoss,1)+"%","Across selection"],["Collection efficiency",fmt(avgCollection,1)+"%","Across selection"]].map(x=>'<article class="card"><div class="label">'+x[0]+'</div><div class="metric">'+x[1]+'</div><div class="delta">'+x[2]+'</div></article>').join("");document.getElementById("rows").innerHTML=filtered.map(r=>'<tr><td>'+r.name+'</td><td>'+fmt(r.injected/1000)+'</td><td>'+fmt(r.billed/1000)+'</td><td>'+fmt(r.loss,1)+'%</td><td>'+fmt(r.collection,1)+'%</td></tr>').join("");document.getElementById("bars").innerHTML=filtered.map(r=>'<div class="bar-item"><div class="bar" style="height:'+Math.max(12,r.billed/Math.max(...filtered.map(x=>x.billed))*190)+'px"></div><div class="bar-label">'+r.name.split(" ")[0]+'</div></div>').join("");}
 document.getElementById("run").addEventListener("click",()=>{document.getElementById("run-state").textContent="Pipeline complete · generated, transformed, and summarized sample records";makeRows()});document.getElementById("year").addEventListener("change",makeRows);select.addEventListener("change",render);document.getElementById("export").addEventListener("click",()=>{const csv=["disco,energy_injected_gwh,energy_billed_gwh,loss_rate_pct,collection_efficiency_pct",...rows.map(r=>[r.name,r.injected/1000,r.billed/1000,r.loss,r.collection].join(","))].join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="energy-pipeline-demo.csv";a.click();URL.revokeObjectURL(a.href)});makeRows();
+</script><script>
+(() => {
+  const root = document.documentElement;
+  const button = document.getElementById("theme-toggle");
+  const storageKey = "project-demo-theme";
+  const apply = theme => {
+    root.dataset.theme = theme;
+    const dark = theme === "dark";
+    button.textContent = dark ? "☼" : "☾";
+    button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    button.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+  let theme = "light";
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch (_) {}
+  apply(theme);
+  button.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    apply(next);
+    try { localStorage.setItem(storageKey, next); } catch (_) {}
+  });
+})();
 </script></body></html>
