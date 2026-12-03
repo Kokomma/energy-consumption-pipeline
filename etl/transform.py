@@ -13,6 +13,7 @@ import os
 from loguru import logger
 from datetime import datetime
 
+os.makedirs("logs", exist_ok=True)
 logger.add("logs/etl_{time}.log", rotation="10 MB", level="INFO")
 
 
