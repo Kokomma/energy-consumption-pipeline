@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: nigeria_energy_postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-nigeria_energy_db}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - energy_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-nigeria_energy_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  energy_pgdata:
