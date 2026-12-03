@@ -49,7 +49,7 @@ def load_schema(engine):
     with open("sql/schema.sql", "r") as f:
         schema_sql = f.read()
     with engine.connect() as conn:
-        conn.execute(text(schema_sql))
+        conn.exec_driver_sql(schema_sql)
         conn.commit()
     logger.success("Schema created / verified")
 
